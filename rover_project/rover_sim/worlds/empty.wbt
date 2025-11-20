@@ -7,8 +7,8 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 WorldInfo {
 }
 Viewpoint {
-  orientation -0.19263907280641243 0.08709479505663847 0.9773968919033494 2.309421064542919
-  position 0.45819421667170945 -0.5189695246669213 0.3405040864819462
+  orientation -0.2779706237126913 0.23461802949980065 0.9314970276852246 1.8090292660549432
+  position 0.48706210851157566 -3.155421037013987 2.1620633607257416
 }
 TexturedBackground {
 }
@@ -16,7 +16,7 @@ TexturedBackgroundLight {
 }
 RectangleArena {
   contactMaterial "concrete"
-  floorSize 2 2
+  floorSize 3 3
 }
 Robot {
   translation 0 0 0.09
@@ -220,7 +220,7 @@ Robot {
     HingeJoint {
       jointParameters HingeJointParameters {
         axis -1 4e-06 -4e-06
-        anchor 0.079786 0.061126 -0.050409
+        anchor 0.096 0.061126 -0.050409
       }
       device [
         RotationalMotor {
@@ -231,8 +231,8 @@ Robot {
         }
       ]
       endPoint Solid {
-        translation 0.09365350738149578 0.061019518121526166 -0.05014253339917019
-        rotation -0.5734589760594636 0.5757261287786483 0.5828243538308799 4.193225401394404
+        translation 0.096 0.0600845 -0.0498834
+        rotation 0.5807066089838689 -0.5806666573089457 -0.5706190212147783 2.10494755887586
         children [
           Pose {
             translation 0.464529 -0.127654 -0.0135
@@ -254,9 +254,13 @@ Robot {
         ]
         name "left_wheel"
         contactMaterial "rubber"
-        boundingObject Cylinder {
-          height 0.0265
-          radius 0.03435
+        boundingObject Group {
+          children [
+            Cylinder {
+              height 0.0265
+              radius 0.03435
+            }
+          ]
         }
         physics Physics {
           density -1
@@ -274,7 +278,7 @@ Robot {
     HingeJoint {
       jointParameters HingeJointParameters {
         axis 1 0 -4e-06
-        anchor -0.082773 0.061126 -0.050409
+        anchor -0.1 0.061126 -0.050409
       }
       device [
         RotationalMotor {
@@ -285,8 +289,8 @@ Robot {
         }
       ]
       endPoint Solid {
-        translation -0.09352910364901794 0.06179413682871697 -0.05040745686529774
-        rotation 0.0005871647749536163 0.9999997209770686 -0.0004618260627469289 1.5605173379713293
+        translation -0.1 0.0608259 -0.0510696
+        rotation 0 1 0 1.552077150355805
         children [
           Pose {
             translation 0.464529 -0.028654 -0.0135
@@ -308,9 +312,13 @@ Robot {
         ]
         name "right_wheel"
         contactMaterial "rubber"
-        boundingObject Cylinder {
-          height 0.0265
-          radius 0.03435
+        boundingObject Group {
+          children [
+            Cylinder {
+              height 0.0265
+              radius 0.03435
+            }
+          ]
         }
         physics Physics {
           density -1
@@ -336,8 +344,8 @@ Robot {
         }
       ]
       endPoint Solid {
-        translation -0.0015 -0.0950575 -0.0507
-        rotation -0.0659892589348391 -0.9978148885949268 -0.0032963318286535082 0.0003464150054442912
+        translation -0.0015 -0.0945592 -0.0507119
+        rotation 0.35821596533269884 0.9336385782991409 0.000572094679057067 0.0032549053207502157
         children [
           Pose {
             translation 0.343294 -0.190212 0
@@ -368,8 +376,8 @@ Robot {
               }
             ]
             endPoint Solid {
-              translation 5.345427261681246e-06 0.009649098732336743 -0.0170962966861084
-              rotation -0.7070552906995713 -2.1727002447826203e-05 -0.7071582675905602 3.1415496132833916
+              translation 8.367068622449748e-06 0.00967605123873571 -0.017077067209334648
+              rotation 0.708044573724853 -2.300097441024338e-05 0.7061677428839032 3.141537592873984
               children [
                 Pose {
                   translation 0.344734 -0.122278 0.00625
@@ -392,12 +400,23 @@ Robot {
               ]
               name "front_wheel"
               contactMaterial "rubber"
-              boundingObject Cylinder {
-                height 0.0123
-                radius 0.01225
+              boundingObject Group {
+                children [
+                  Cylinder {
+                    height 0.01222
+                    radius 0.01
+                  }
+                  Cylinder {
+                    height 1e-05
+                    radius 0.0123
+                  }
+                ]
               }
               physics Physics {
+                mass 0.005
               }
+              translationStep 0.001
+              rotationStep 0.001
             }
           }
         ]
@@ -412,7 +431,10 @@ Robot {
           ]
         }
         physics Physics {
+          mass 0.01
         }
+        translationStep 0.001
+        rotationStep 0.001
       }
     }
   ]
@@ -438,7 +460,7 @@ Robot {
     ]
   }
   physics Physics {
-    mass 0.688
+    mass 6.88
   }
-  controller "rover_controller"
+  controller "echo_controller"
 }

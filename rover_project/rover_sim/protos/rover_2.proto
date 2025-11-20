@@ -1,0 +1,309 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the rover_2
+# Extracted from: /home/enee-467-4/rover_2.urdf
+
+PROTO rover_2 [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "rover_2"  # Is `Robot.name`.
+  field  SFString    controller      "void"     # Is `Robot.controller`.
+  field  MFString    controllerArgs  []         # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""         # Is `Robot.customData`.
+  field  SFBool      supervisor      FALSE      # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE       # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE      # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Pose {
+        translation -0.001400 0.042100 -0.013000
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.500000 0.500000 0.500000
+              roughness 1.000000
+              metalness 0
+            }
+            geometry Box {
+               size 0.068100 0.057700 0.022100
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.001000 0.012000 -0.026000
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.500000 0.500000 0.500000
+              roughness 1.000000
+              metalness 0
+            }
+            geometry Box {
+               size 0.150000 0.252000 0.003000
+            }
+          }
+        ]
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis -0.000000 0.000000 1.000000
+          anchor -0.001500 -0.098000 -0.050700
+        }
+        device [
+          RotationalMotor {
+            name "front_swivel_sensor"
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "front_swivel_sensor_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.001500 -0.098000 -0.050700
+          rotation 0.358215 0.933639 0.000685 0.003255
+          children [
+            Pose {
+              translation 0.000000 0.003441 -0.000516
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.500000 0.500000 0.500000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry Box {
+                     size 0.019700 0.027300 0.001200
+                  }
+                }
+              ]
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 1.000000 0.000003 0.000004
+                anchor 0.000000 0.013091 -0.017129
+              }
+              device [
+                RotationalMotor {
+                  name "front_axle_sensor"
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "front_axle_sensor_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation 0.000000 0.013091 -0.017129
+                rotation 0.708045 -0.000023 0.706168 3.141538
+                children [
+                  Pose {
+                    translation 0.000036 -0.000026 0.000008
+                    children [
+                      Shape {
+                        appearance PBRAppearance {
+                          baseColor 0.500000 0.500000 0.500000
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          radius 0.01
+                          height 0.01222
+                        }
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0.000036 -0.000026 0.000008
+                    children [
+                      Shape {
+                        appearance PBRAppearance {
+                          baseColor 0.500000 0.500000 0.500000
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          radius 0.0123
+                          height 1e-05
+                        }
+                      }
+                    ]
+                  }
+                ]
+                name "front_wheel"
+                boundingObject Group {
+                  children [
+                    Pose {
+                      translation 0.000036 -0.000026 0.000008
+                      children [
+                        Cylinder {
+                          radius 0.01
+                          height 0.01222
+                        }
+                      ]
+                    }
+                    Pose {
+                      translation 0.000036 -0.000026 0.000008
+                      children [
+                        Cylinder {
+                          radius 0.0123
+                          height 1e-05
+                        }
+                      ]
+                    }
+                  ]
+                }
+                physics Physics {
+                }
+              }
+            }
+          ]
+          name "front_wheel_lower_joint"
+          boundingObject Pose {
+            translation 0.000000 0.003441 -0.000516
+            children [
+              Box {
+                 size 0.019700 0.027300 0.001200
+              }
+            ]
+          }
+          physics Physics {
+          }
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 1.000000 0.000000 -0.000004
+          anchor -0.099964 0.061100 -0.050401
+        }
+        device [
+          RotationalMotor {
+            name "right_axle"
+            maxVelocity 10.0
+            maxTorque 10.0
+          }
+          PositionSensor {
+            name "right_axle_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.099964 0.061100 -0.050401
+          rotation 0.000000 1.000000 0.000000 1.552077
+          children [
+            Pose {
+              translation 0.000660 -0.000300 -0.000012
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.500000 0.500000 0.500000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    radius 0.03435
+                    height 0.0265
+                  }
+                }
+              ]
+            }
+          ]
+          name "right_wheel"
+          boundingObject Pose {
+            translation 0.000660 -0.000300 -0.000012
+            children [
+              Cylinder {
+                radius 0.03435
+                height 0.0265
+              }
+            ]
+          }
+          physics Physics {
+          }
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis -1.000000 0.000004 -0.000004
+          anchor 0.096660 0.060826 -0.050421
+        }
+        device [
+          RotationalMotor {
+            name "left_axle"
+            maxVelocity 10.0
+            maxTorque 10.0
+          }
+          PositionSensor {
+            name "left_axle_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.096660 0.060826 -0.050421
+          rotation 0.580707 -0.580666 -0.570619 2.104947
+          children [
+            Pose {
+              translation 0.001041 0.000526 -0.000010
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.500000 0.500000 0.500000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    radius 0.03435
+                    height 0.0265
+                  }
+                }
+              ]
+            }
+          ]
+          name "left_wheel"
+          boundingObject Pose {
+            translation 0.001041 0.000526 -0.000010
+            children [
+              Cylinder {
+                radius 0.03435
+                height 0.0265
+              }
+            ]
+          }
+          physics Physics {
+          }
+        }
+      }
+    ]
+    name IS name
+    boundingObject Group {
+      children [
+        Pose {
+          translation -0.001400 0.042100 -0.013000
+          children [
+            Box {
+               size 0.068100 0.057700 0.022100
+            }
+          ]
+        }
+        Pose {
+          translation -0.001000 0.012000 -0.026000
+          children [
+            Box {
+               size 0.150000 0.252000 0.003000
+            }
+          ]
+        }
+      ]
+    }
+    physics Physics {
+    }
+  }
+}
